@@ -1,0 +1,85 @@
+id: 1f390ebf-a02a-4207-adbf-8b37264711f6
+name: Palika Pulse
+project_id: b8f6e3c1-2941-48bc-9b2b-6d2f7a86bb6f
+global_imports: []
+python_global_imports: ''
+r_global_imports: ''
+requirements: []
+linux_packages: []
+environment_variables: []
+is_public: false
+organization_id: d86c9e48-68c9-4f42-8d00-87f99469dbff
+layers:
+- blocks:
+  - auto_size: false
+    canvas_id: 1f390ebf-a02a-4207-adbf-8b37264711f6
+    compute_settings: null
+    description: "Computes LGPS (Local Government Performance Score) for Karnali palikas\
+      \ by calculating four pillars\u2014budget absorption, equity-weighted spending,\
+      \ revenue autonomy, and delivery\u2014then ranks palikas percentile-wise and\
+      \ analyzes coalition alignment's effect on budget execution via OLS regression."
+    height: 1000
+    id: 6e2e0b47-0d6f-4a1e-abda-6c88adf5436b
+    layer_id: 73ee00c0-5175-4079-853f-f3b8930dec5e
+    name: palika_lgps_scorer
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 0
+    y: 0
+  - auto_size: false
+    canvas_id: 1f390ebf-a02a-4207-adbf-8b37264711f6
+    compute_settings: null
+    description: Generates bilingual (English/Nepali) performance narratives for the
+      highest-scoring palika. Extracts LGPS score, peer percentile, and pillar scores;
+      identifies strongest/weakest areas; then creates structured narrative summaries
+      and exports to parquet.
+    height: 1000
+    id: 94c5e750-a9ad-4433-8415-6ac50fe1c843
+    layer_id: 73ee00c0-5175-4079-853f-f3b8930dec5e
+    name: palika_narrative_builder
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 2000
+    y: 0
+  - auto_size: false
+    canvas_id: 1f390ebf-a02a-4207-adbf-8b37264711f6
+    compute_settings: null
+    description: Enriches a Karnali region GeoJSON map with governance scores (LGPS
+      & peer rankings) and generates an interactive Leaflet HTML map with color-coded
+      regions, hover tooltips, click popups, and a gradient legend.
+    height: 1000
+    id: c84d14f1-5d8f-4338-99d6-1214871ee4c5
+    layer_id: 73ee00c0-5175-4079-853f-f3b8930dec5e
+    name: karnali_map_generator
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 2000
+    y: 1000
+  canvas_id: 1f390ebf-a02a-4207-adbf-8b37264711f6
+  edges:
+  - canvas_id: 1f390ebf-a02a-4207-adbf-8b37264711f6
+    id: 44c828ad-d7bf-48ef-9258-3bc899be333b
+    layer_id: 73ee00c0-5175-4079-853f-f3b8930dec5e
+    source: 6e2e0b47-0d6f-4a1e-abda-6c88adf5436b
+    target: 94c5e750-a9ad-4433-8415-6ac50fe1c843
+  - canvas_id: 1f390ebf-a02a-4207-adbf-8b37264711f6
+    id: d94af33a-bcd8-4146-8ead-c41f5ff5b4f6
+    layer_id: 73ee00c0-5175-4079-853f-f3b8930dec5e
+    source: 94c5e750-a9ad-4433-8415-6ac50fe1c843
+    target: c84d14f1-5d8f-4338-99d6-1214871ee4c5
+  id: 73ee00c0-5175-4079-853f-f3b8930dec5e
+  name: Development
+  type: 1
+assets: []
